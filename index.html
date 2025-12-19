@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clothes_Space</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="index">
+
+<header class="header">
+  <button id="logoBtn" class="logo">Clothes_Space</button>
+
+  <div class="search-row">
+    <input id="searchInput" placeholder="Поиск по названию или описанию..." />
+    <button id="catalogToggle" class="catalog-btn" aria-expanded="false">Каталог ▾</button>
+  </div>
+
+  <div class="header-actions">
+    <button id="profileBtn" title="Профиль">👤</button>
+  </div>
+</header>
+
+<!-- Catalog panel -->
+<aside id="catalogPanel" class="panel hidden" aria-hidden="true">
+  <h3>Каталог</h3>
+  <div id="catalogTree" class="catalog-tree"></div>
+  <div class="catalog-note muted">Выберите категории. Нажмите «Найти» для применения фильтра.</div>
+  <div class="panel-actions">
+    <button id="clearCatalog" class="btn">Очистить</button>
+    <button id="applyCatalog" class="btn primary">Найти</button>
+  </div>
+</aside>
+
+<main class="container">
+  <section>
+    <h2 id="resultsTitle" class="hidden">Результаты</h2>
+    <div id="itemsList" class="items-grid"></div>
+    <div id="noItems" class="muted">Пока нет подходящих товаров. Добавьте свою вещь в личном кабинете.</div>
+  </section>
+</main>
+
+<!-- Profile modal -->
+<div id="profileModal" class="modal hidden" aria-hidden="true">
+  <div class="modal-content">
+    <button class="close" id="closeProfile">✕</button>
+    <h2>Профиль</h2>
+
+    <div class="profile-actions">
+      <button id="openUpload" class="btn primary">Выложить вещь</button>
+      <button id="viewFavorites" class="btn">Понравившиеся</button>
+    </div>
+
+    <h3>Мои товары</h3>
+    <div id="myItems" class="items-grid small"></div>
+
+    <h3 class="hidden" id="favTitle">Понравившиеся</h3>
+    <div id="favoritesList" class="items-grid small"></div>
+  </div>
+</div>
+
+<!-- Upload modal -->
+<div id="uploadModal" class="modal hidden" aria-hidden="true">
+  <div class="modal-content">
+    <button class="close" id="closeUpload">✕</button>
+    <h2>Выложить вещь</h2>
+
+    <label>Название
+      <input id="u_title" />
+    </label>
+
+    <label>Цена (число)
+      <input id="u_price" type="number" />
+    </label>
+
+    <label>Описание
+      <textarea id="u_desc" rows="4"></textarea>
+    </label>
+
+    <label>Категория (выберите самый точный пункт)
+      <select id="u_category"></select>
+    </label>
+
+    <label>Фото (можно несколько) — выбирайте файлы с компьютера
+      <input id="u_files" type="file" accept="image/*" multiple />
+    </label>
+
+    <label>Ссылка «Где купить» (опционально)
+      <input id="u_buy" placeholder="https://..." />
+    </label>
+
+    <div class="modal-actions">
+      <button id="saveItem" class="btn primary">Сохранить</button>
+      <button id="cancelUpload" class="btn">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clothes_Space — товар</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="product">
+
+<header class="header">
+  <button id="logoBtnP" class="logo">Clothes_Space</button>
+  <div class="header-actions">
+    <button id="backToIndex" class="btn">← Назад</button>
+  </div>
+</header>
+
+<main class="container">
+  <article id="productWrap" class="product-wrap">
+    <div class="gallery">
+      <div class="gallery-viewport">
+        <div id="galleryTrack" class="gallery-track"></div>
+      </div>
+      <button id="prevBtn" class="gallery-arrow left">‹</button>
+      <button id="nextBtn" class="gallery-arrow right">›</button>
+      <div id="dots" class="dots"></div>
+    </div>
+
+    <div class="product-info">
+      <h1 id="p_title"></h1>
+      <div class="p_meta">
+        <div class="price" id="p_price"></div>
+        <button id="p_like" class="like-btn" title="Понравилось">♡</button>
+      </div>
+      <p id="p_desc"></p>
+
+      <div id="sources" class="sources"></div>
+
+      <div class="product-actions">
+        <a id="buyBtn" class="btn primary" href="#" target="_blank" rel="noopener">Купить у продавца</a>
+        <button id="shareBtn" class="btn">Поделиться</button>
+      </div>
+
+      <h3>Похожие товары</h3>
+      <div id="p_similar" class="items-grid small"></div>
+    </div>
+  </article>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
